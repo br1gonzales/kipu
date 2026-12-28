@@ -23,7 +23,7 @@ export interface TransferNoteScreenProps {
 /**
  * Kipu Product Feature Screen — Zero Raw Hex Colors!
  * Every color, radius, spacing, font family, and accessibility contract comes directly
- * from `@ds/tokens` & `@ds/ui` installed as versioned packages from `br1gonzales/f`.
+ * from `@ds/tokens` & `@ds/ui` installed as versioned packages from `br1gonzales/hilos`.
  */
 export function TransferNoteScreen({
   recipientName,

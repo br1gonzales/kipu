@@ -1,6 +1,6 @@
-# Kipu — Consuming App Team (Uses Design System from `br1gonzales/f`)
+# Kipu — Consuming App Team (Uses Design System from `br1gonzales/hilos`)
 
-This repository simulates a **real product squad ("Kipu")** building a mobile screen from the Figma file using our **separate Design System repository (`br1gonzales/f`)** — zero copy-pasted component code, zero raw hex colors, and full compile-time accessibility enforcement.
+This repository simulates a **real product squad ("Kipu")** building a mobile screen from the Figma file using our **separate Design System repository (`br1gonzales/hilos`)** — zero copy-pasted component code, zero raw hex colors, and full compile-time accessibility enforcement.
 
 ---
 
@@ -8,15 +8,15 @@ This repository simulates a **real product squad ("Kipu")** building a mobile sc
 
 ```mermaid
 flowchart LR
-    Figma["Figma (Free Plan)<br/>RN 0.88 Multi-Brand Tokens"] -->|"Local Plugin API<br/>figma-export.json"| DS["br1gonzales/f<br/>(Design System Team)<br/>@ds/tokens + @ds/ui"]
+    Figma["Figma (Free Plan)<br/>RN 0.88 Multi-Brand Tokens"] -->|"Local Plugin API<br/>figma-export.json"| DS["br1gonzales/hilos<br/>(Design System Team)<br/>@ds/tokens + @ds/ui"]
     DS -->|"Release v1.0.0<br/>Tarballs / GitHub Packages"| Kipu["br1gonzales/kipu<br/>(Product App Team)<br/>TransferNoteScreen.tsx"]
 ```
 
-- **Design System repo (source of truth):** `https://github.com/br1gonzales/f`
+- **Design System repo (source of truth):** `https://github.com/br1gonzales/hilos`
   - `@ds/tokens` — W3C DTCG 3-tier tokens compiled by **Style Dictionary v4** (3 brands × Light/Dark).
   - `@ds/ui` — Atomic Design **React Native 0.88** components (compile-time a11y, Reanimated v4, Froala WebView + XSS sanitizer).
 - **How Kipu imports it (2 ways):**
-  1. **Active here (`vendor/*.tgz`):** Installed as versioned tarballs (`npm pack`) in `package.json` — works cleanly even while `br1gonzales/f` stays **private**.
+  1. **Active here (`vendor/*.tgz`):** Installed as versioned tarballs (`npm pack`) in `package.json` — works cleanly even while `br1gonzales/hilos` stays **private**.
   2. **Enterprise production alternative (`.npmrc.github-packages.example`):** Publish `@br1gonzales/ds-tokens` & `@br1gonzales/ds-ui` with **Changesets** to **GitHub Packages** (`npm.pkg.github.com`) and install via semver (`^1.0.0`).
 
 ---
@@ -33,7 +33,7 @@ flowchart LR
 
 ## How Figma Token Updates Reach Kipu (Real Team Flow)
 
-1. Designer updates a color in Figma → exports `figma-export.json` via `figma-plugin/` (in `br1gonzales/f`).
+1. Designer updates a color in Figma → exports `figma-export.json` via `figma-plugin/` (in `br1gonzales/hilos`).
 2. Design System team runs `npm run import:figma`, `npm run build:tokens`, `npm test` (WCAG 2.1 AA contrast gate!).
 3. Release team bumps version (`1.0.0 → 1.1.0`) and publishes new `@ds/tokens` / `@ds/ui` packages.
 4. Kipu bumps the dependency version (`1.0.0 → 1.1.0`), runs CI, and ships — **zero edits to `TransferNoteScreen.tsx`**.
