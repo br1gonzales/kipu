@@ -1,0 +1,6 @@
+# Enterprise Registry Example (Production alternative to ./vendor/*.tgz tarballs)
+# 1. Design System repo (br1gonzales/f) publishes @br1gonzales/ds-tokens & @br1gonzales/ds-ui via Changesets.
+# 2. Consuming apps (kipu) copy this file to `.npmrc` and supply a read:packages token in CI:
+#
+# @br1gonzales:registry=https://npm.pkg.github.com
+# //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
