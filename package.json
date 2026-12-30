@@ -1,0 +1,19 @@
+{
+  "name": "kipu-mobile-app",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Consuming React Native 0.88 product app ('Kipu') implementing Figma screens using the versioned @ds/tokens & @ds/ui design system published from br1gonzales/hilos.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test __tests__/*.test.mjs"
+  },
+  "dependencies": {
+    "@ds/tokens": "file:./vendor/ds-tokens-1.0.0.tgz",
+    "@ds/ui": "file:./vendor/ds-ui-1.0.0.tgz"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.10",
+    "typescript": "^5.8.2"
+  }
+}
