@@ -16,12 +16,12 @@ flowchart LR
   - `@ds/tokens` — W3C DTCG 3-tier tokens compiled by **Style Dictionary v4** (3 brands × Light/Dark).
   - `@ds/ui` — Atomic Design **React Native 0.88** components (compile-time a11y, Reanimated v4, Froala WebView + XSS sanitizer).
 - **How Kipu imports it (2 ways):**
-  1. **Active here (`vendor/*.tgz`):** Installed as versioned tarballs (`npm pack`) in `package.json` — works cleanly even while `br1gonzales/hilos` stays **private**.
+  1. **Active here (`vendor/*.tgz`):** Installed as versioned tarballs (`npm pack`) in `package.json` — works cleanly without requiring a private npm registry.
   2. **Enterprise production alternative (`.npmrc.github-packages.example`):** Publish `@br1gonzales/ds-tokens` & `@br1gonzales/ds-ui` with **Changesets** to **GitHub Packages** (`npm.pkg.github.com`) and install via semver (`^1.0.0`).
 
 ---
 
-## What Kipu Demonstrates (Exact Multiplica Job Requirements)
+## Key Architecture Highlights
 
 1. **Zero Hardcoded Hex Colors** (`__tests__/kipuIntegration.test.mjs`): Every screen color, radius, font family, and spacing token comes from `useTheme()` (`@ds/tokens`).
 2. **Multi-Brand & Dark Mode Switching** (`src/App.tsx` + `TransferNoteScreen.tsx`): Switches between **Brand A (Fintech)**, **Brand B (Retail)**, and **Brand C (Telecom)** × **Light / Dark** in real time.

@@ -18,7 +18,7 @@ export function App() {
   return (
     <ThemeProvider brand={activeBrand} mode={mode}>
       <TransferNoteScreen
-        recipientName="Romina Avalos"
+        recipientName="Ana Torres"
         activeBrand={activeBrand}
         activeMode={mode}
         onCycleBrand={() => setBrandIndex((i) => i + 1)}
